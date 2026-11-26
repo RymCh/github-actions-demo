@@ -1,7 +1,11 @@
 import logging
 
 from extract import load_csv
-from transform import filter_expensive_items, join_dataframes
+from transform import (
+    filter_expensive_items,
+    join_dataframes,
+    calculate_monthly_sales,
+)
 from validate import (
     check_invalid_prices,
     check_nulls,
@@ -148,6 +152,11 @@ def main():
         ].head(10)
     )
 
+    monthly_sales = calculate_monthly_sales(df_orders, df_items)
+
+    print("\n=== MONTHLY SALES ===")
+    print(monthly_sales)
+    print(type(monthly_sales))
 
 # Exécuter le pipeline uniquement si ce fichier
 # est lancé directement, et non lorsqu'il est importé.

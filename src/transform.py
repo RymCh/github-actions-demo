@@ -1,4 +1,5 @@
 import pandas as pd
+
 # Filtrage des articles chers
 
 
@@ -25,7 +26,7 @@ def calculate_monthly_sales(df_orders, df_orders_items):
     joined_df["month"] = pd.to_datetime(
         joined_df["order_purchase_timestamp"]
     ).dt.to_period("M")
-    return joined_df.groupby(["month"]).sum()
+    return joined_df.groupby(["month"])["price"].sum()
 
 
 # sum et group by
